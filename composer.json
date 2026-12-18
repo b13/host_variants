@@ -19,7 +19,8 @@
   },
   "extra": {
     "typo3/cms": {
-      "extension-key": "host_variants"
+      "extension-key": "host_variants",
+      "version": "1.4.1"
     }
   },
   "support": {

@@ -30,6 +30,18 @@ jobs:
         id: get-version
         run: echo "version=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
 
+      # The version lives in three places: the tag, ext_emconf.php, and
+      # composer.json (extra.typo3/cms.version). Refuse to publish if they differ.
+      - name: Check version consistency
+        run: |
+          version="${{ steps.get-version.outputs.version }}"
+          emconf=$(php -r '$_EXTKEY="host_variants"; include "ext_emconf.php"; echo $EM_CONF[$_EXTKEY]["version"];')
+          composer=$(php -r 'echo json_decode(file_get_contents("composer.json"), true)["extra"]["typo3/cms"]["version"] ?? "";')
+          if [[ "${emconf}" != "${version}" || "${composer}" != "${version}" ]]; then
+            echo "Version mismatch: tag ${version}, ext_emconf.php ${emconf}, composer.json ${composer}."
+            exit 1
+          fi
+
       - name: Get comment
         id: get-comment
         run: |
