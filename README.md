@@ -1,5 +1,8 @@
 # EXT: host_variants
 
+> **Overview and examples:**
+> [b13.com/typo3-extensions/host-variants](https://b13.com/typo3-extensions/host-variants?utm_source=readme&utm_medium=referral&utm_campaign=host-variants)
+
 This extension allows to configure a base variant in TYPO3s Site Configuration depending
 on the current Host.
 

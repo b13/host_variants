@@ -19,7 +19,13 @@
   },
   "extra": {
     "typo3/cms": {
-      "extension-key": "host_variants"
+      "extension-key": "host_variants",
+      "version": "1.4.1"
     }
+  },
+  "support": {
+    "issues": "https://github.com/b13/host_variants/issues",
+    "source": "https://github.com/b13/host_variants",
+    "docs": "https://b13.com/typo3-extensions/host-variants?utm_source=packagist&utm_medium=referral&utm_campaign=host-variants"
   }
 }
