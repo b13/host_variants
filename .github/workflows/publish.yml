@@ -39,6 +39,11 @@ jobs:
           fi
           echo "comment=${comment}" >> "$GITHUB_OUTPUT"
 
+      # The TER page links the documentation from support.docs in the uploaded
+      # composer.json. Mark that link as coming from the TER in the uploaded copy.
+      - name: Set TER link source
+        run: sed -i 's/utm_source=packagist/utm_source=ter/' composer.json
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
