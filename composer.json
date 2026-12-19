@@ -2,6 +2,7 @@
   "name": "b13/host-variants",
   "type": "typo3-cms-extension",
   "description": "Extends the base variants condition with current host.",
+  "homepage": "https://b13.com/typo3-extensions/host-variants?utm_source=packagist&utm_medium=referral&utm_campaign=host-variants",
   "authors": [
     {
       "name": "Daniel Goerz",
